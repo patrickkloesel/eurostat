@@ -29,6 +29,8 @@ suppressPackageStartupMessages({
   library(eurostat)   # install.packages("eurostat")
 })
 
+options(error = NULL)
+
 # ------------------------------------------------------------------ config ----
 CFG <- list(
   out_dir      = "data/eurostat_tier1",
@@ -266,9 +268,20 @@ stage3 <- function() {
 }
 
 # -------------------------------------------------------------------- main ----
-args  <- commandArgs(trailingOnly = TRUE)
-stage <- if (length(args) >= 2 && args[1] == "--stage") as.integer(args[2]) else NA
-if (is.na(stage)) die("usage: Rscript eurostat_tier1_pull.R --stage {0|1|2|3}")
-switch(as.character(stage),
-       "0" = stage0(), "1" = stage1(), "2" = stage2(), "3" = stage3(),
-       die("unknown stage: ", stage))
+run_stage <- function(stage) {
+  stage <- as.integer(stage)
+  if (is.na(stage) || !stage %in% 0:3)
+    die("stage must be one of 0, 1, 2, 3 (got: ", stage, ")")
+  switch(as.character(stage),
+         "0" = stage0(), "1" = stage1(), "2" = stage2(), "3" = stage3())
+}
+
+if (!interactive()) {
+  args  <- commandArgs(trailingOnly = TRUE)
+  stage <- if (length(args) >= 2L && args[1] == "--stage") args[2] else NA
+  if (is.na(stage))
+    die("usage: Rscript eurostat_tier1_pull.R --stage {0|1|2|3}")
+  run_stage(stage)
+} else {
+  message("Interactive session: call run_stage(0) ... run_stage(3) manually.")
+}

@@ -1,0 +1,19 @@
+List of 3
+ $ sbs :List of 5
+  ..$ dataset  : chr "sbs_r_nuts2021"
+  ..$ retrieved: POSIXct[1:1], format: "2026-08-12 11:57:12"
+  ..$ n_rows   : int 615312
+  ..$ cols     : chr [1:6] "freq" "nace_r2" "indic_sbs" "geo" ...
+  ..$ md5      : chr "86e9f5152461908151cc14a97c2a25e3"
+ $ emp3:List of 5
+  ..$ dataset  : chr "nama_10r_3empers"
+  ..$ retrieved: POSIXct[1:1], format: "2026-08-12 11:57:20"
+  ..$ n_rows   : int 1485959
+  ..$ cols     : chr [1:7] "freq" "unit" "wstatus" "nace_r2" ...
+  ..$ md5      : chr "34c8435d3a45f16ba1c5ffb5ec73bab9"
+ $ gva3:List of 5
+  ..$ dataset  : chr "nama_10r_3gva"
+  ..$ retrieved: POSIXct[1:1], format: "2026-08-12 11:57:27"
+  ..$ n_rows   : int 1280438
+  ..$ cols     : chr [1:6] "freq" "unit" "nace_r2" "geo" ...
+  ..$ md5      : chr "9358f666a9d3875abdde85392dfbb4b3"
