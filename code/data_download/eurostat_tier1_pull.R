@@ -112,18 +112,28 @@ stage1 <- function() {
 # SELECTORS -- FILL THESE IN AFTER STAGE 1. Left NA on purpose so stage 2 fails.
 # ==============================================================================
 SEL <- list(
-  sbs = list(
-    indicator_col = NA_character_,  # e.g. "indic_sb" or "indic_sbs"
-    indicator_val = NA_character_,  # employment indicator code
-    nace_col      = "nace_r2"
-  ),
-  emp3 = list(
-    indicator_col = "wstatus",
-    indicator_val = "EMP",          # verify against stage 1 output
-    unit_val      = "THS",          # verify
-    nace_col      = "nace_r2"
-  )
+  sbs = list(indicator_col = "indic_sbs",
+             indicator_val = "EMP_LOC_NR",
+             nace_col      = "nace_r2"),
+  emp3 = list(indicator_col = "wstatus",
+              indicator_val = "EMP",
+              unit_val      = "THS",
+              nace_col      = "nace_r2")
 )
+
+#SEL <- list(
+#  sbs = list(
+#    indicator_col = NA_character_,  # e.g. "indic_sb" or "indic_sbs"
+#    indicator_val = NA_character_,  # employment indicator code
+#    nace_col      = "nace_r2"
+#  ),
+#  emp3 = list(
+#    indicator_col = "wstatus",
+#    indicator_val = "EMP",          # verify against stage 1 output
+#    unit_val      = "THS",          # verify
+#    nace_col      = "nace_r2"
+#  )
+#)
 
 # ==============================================================================
 # STAGE 2 -- harmonise

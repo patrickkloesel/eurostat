@@ -30,7 +30,7 @@
 
 suppressPackageStartupMessages({library(data.table); library(eurostat)})
 
-source("eurostat_tier1_pull.R", local = FALSE)   # reuses CFG, say(), die(), etc.
+source("code/data_download/eurostat_tier1_pull.R", local = FALSE)   # reuses CFG, say(), die(), etc.
 
 LEGACY <- list(
   dataset = "sbs_r_nuts06_r2",   # VERIFY via introspection before trusting
