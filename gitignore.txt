@@ -1,0 +1,19 @@
+# R
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+.Renviron
+
+# data & outputs — regenerable, not versioned
+data/
+output/
+*.log
+
+# but keep diagnostics, they're the provenance record
+!data/eurostat_tier1/provenance.txt
+!data/eurostat_tier1/diag_*.csv
+
+# renv
+renv/library/
+renv/staging/
